@@ -8,7 +8,15 @@ test.describe('basic navigation', () => {
     await expect(page.getByText('Trial booking wizard is not wired up yet')).toBeVisible();
   });
 
-  for (const route of ['/', '/login', '/trial', '/student', '/ds-check']) {
+  for (const route of [
+    '/',
+    '/login',
+    '/signup',
+    '/forgot-password',
+    '/trial',
+    '/student',
+    '/ds-check',
+  ]) {
     test(`${route} resolves without a 404`, async ({ page }) => {
       // domcontentloaded, not the default 'load': the page's CSS pulls
       // Google Fonts from a CDN, and a slow/blocked font fetch shouldn't
@@ -22,6 +30,8 @@ test.describe('basic navigation', () => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Subjects' }).click();
     await expect(page).toHaveURL('/#subjects');
-    await expect(page.getByRole('heading', { name: 'Explore what you want to master' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Explore what you want to master' }),
+    ).toBeVisible();
   });
 });

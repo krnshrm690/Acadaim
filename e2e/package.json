@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "test": "playwright test",
+    "test": "playwright test --grep-invert @a11y",
     "test:a11y": "playwright test --grep @a11y",
     "typecheck": "tsc --noEmit"
   },

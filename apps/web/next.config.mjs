@@ -7,6 +7,8 @@ const nextConfig = {
     '@acadaim/types',
     '@acadaim/utils',
     '@acadaim/analytics',
+    '@acadaim/auth',
+    '@acadaim/db',
   ],
   reactStrictMode: true,
 };

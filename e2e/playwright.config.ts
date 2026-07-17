@@ -33,5 +33,9 @@ export default defineConfig({
     cwd: '../',
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // apps/web/.env has no NEXTAUTH_URL (dev runs on :3000, this server on
+    // :3100) — without it, next-auth's client can't resolve an absolute API
+    // URL and browser sign-in/sign-out navigations fail outright.
+    env: { NEXTAUTH_URL: baseURL },
   },
 });

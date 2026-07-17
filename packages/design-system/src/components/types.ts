@@ -206,6 +206,13 @@ export interface InputProps {
   disabled?: boolean;
   required?: boolean;
   style?: CSSProperties;
+  /**
+   * The rendered `<label>` has no `htmlFor` (the bundle doesn't generate an
+   * id to pair it with), so it gives the `<input>` no accessible name on its
+   * own — the component does forward unrecognized props straight onto the
+   * `<input>` element, though, so pass this to supply one explicitly.
+   */
+  'aria-label'?: string;
 }
 
 export interface SelectOption {
