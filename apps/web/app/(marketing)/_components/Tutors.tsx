@@ -109,7 +109,7 @@ export function Tutors() {
                   </span>
                 </span>
                 <Link
-                  href={`${MARKETING_PATHS.tutorsPage}?q=${encodeURIComponent(tutor.name)}`}
+                  href={`${MARKETING_PATHS.tutorsPage}/${tutor.id}`}
                   style={{ textDecoration: 'none' }}
                 >
                   <DsButton variant="primary" size="sm">

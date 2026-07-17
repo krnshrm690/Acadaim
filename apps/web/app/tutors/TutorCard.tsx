@@ -103,7 +103,7 @@ function TutorCardImpl({ tutor }: { tutor: Tutor }) {
             <span style={{ font: 'var(--text-body-sm)', color: 'var(--text-secondary)' }}>/hr</span>
           </span>
           <Link
-            href="/signup"
+            href={`/tutors/${tutor.id}`}
             style={{ textDecoration: 'none' }}
             aria-label={`View ${tutor.name}'s full profile`}
           >

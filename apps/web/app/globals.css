@@ -10,6 +10,15 @@
 @tailwind components;
 @tailwind utilities;
 
+.sr-only-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .wrap {
   max-width: var(--grid-max-width);
   margin: 0 auto;
@@ -203,6 +212,64 @@
 @media (min-width: 1025px) {
   .filters-mobile-trigger {
     display: none;
+  }
+}
+
+/* Sprint 1.4 — Tutor Profile page layout: content column + sticky pricing
+   sidebar on desktop, collapsing to a fixed bottom CTA bar on mobile. */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.sticky-sidebar {
+  display: block;
+}
+
+.mobile-sticky-cta {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-sidebar {
+    display: none;
+  }
+
+  .mobile-sticky-cta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-page);
+    border-top: 1px solid var(--border-default);
+    box-shadow: var(--shadow-lg);
+    padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  }
+
+  .mobile-sticky-cta > :last-child {
+    flex: 1 1 auto;
+  }
+}
+
+.profile-wrap {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-16);
+}
+
+@media (max-width: 1024px) {
+  .profile-wrap {
+    padding-bottom: 120px;
   }
 }
 

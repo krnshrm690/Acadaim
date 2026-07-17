@@ -139,7 +139,7 @@ const BIO_TEMPLATES = [
 ] as const;
 
 /** Deterministic mulberry32-style generator — same seed always gives the same sequence. */
-function seededRandom(seed: number) {
+export function seededRandom(seed: number) {
   let t = seed + 0x6d2b79f5;
   return () => {
     t = (t + 0x6d2b79f5) | 0;
@@ -149,11 +149,11 @@ function seededRandom(seed: number) {
   };
 }
 
-function pick<T>(rand: () => number, items: readonly T[]): T {
+export function pick<T>(rand: () => number, items: readonly T[]): T {
   return items[Math.floor(rand() * items.length)] as T;
 }
 
-function pickMany<T>(rand: () => number, items: readonly T[], count: number): T[] {
+export function pickMany<T>(rand: () => number, items: readonly T[], count: number): T[] {
   const pool = [...items];
   const result: T[] = [];
   for (let i = 0; i < count && pool.length > 0; i += 1) {

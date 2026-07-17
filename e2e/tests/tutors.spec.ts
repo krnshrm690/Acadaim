@@ -146,7 +146,7 @@ test.describe('tutor discovery — homepage integration', () => {
     await expect(page).toHaveURL('/tutors');
   });
 
-  test('a featured tutor\'s "View Profile" pre-filters the discovery page to that tutor', async ({
+  test('a featured tutor\'s "View Profile" links straight to that tutor\'s profile page', async ({
     page,
   }) => {
     await page.goto('/');
@@ -154,10 +154,10 @@ test.describe('tutor discovery — homepage integration', () => {
       .locator('#tutors a', { hasText: 'View Profile' })
       .first()
       .getAttribute('href');
-    expect(href).toMatch(/^\/tutors\?q=/);
+    expect(href).toMatch(/^\/tutors\/tutor-\d+$/);
 
     await page.locator('#tutors a', { hasText: 'View Profile' }).first().click();
-    await expect(page).toHaveURL(/\/tutors\?q=/);
-    await expect(page.getByText('1 tutor found')).toBeVisible();
+    await expect(page).toHaveURL(/\/tutors\/tutor-\d+$/);
+    await expect(page.getByRole('heading', { name: 'Elena Petrova', level: 1 })).toBeVisible();
   });
 });

@@ -64,6 +64,19 @@ test.describe('accessibility @a11y', () => {
 
     expect(results.violations, formatViolations(results.violations)).toEqual([]);
   });
+
+  // Sprint 1.4 — the profile page's Availability grid is a real semantic
+  // <table> (not DsSelect/DsCheckbox) and every icon-only control carries an
+  // explicit aria-label, for the same reason as /tutors above.
+  test('tutor profile page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    await page.goto('/tutors/tutor-1', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
 });
 
 function formatViolations(

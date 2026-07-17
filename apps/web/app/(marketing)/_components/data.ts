@@ -53,8 +53,10 @@ export const SUBJECTS = [
   },
 ] as const;
 
+/** `id` matches the corresponding entry in tutors/data.ts's NAME_SEED-derived catalog (Sprint 1.3), so these cards can link straight to `/tutors/[id]` (Sprint 1.4). */
 export const TUTORS = [
   {
+    id: 'tutor-1',
     name: 'Elena Petrova',
     country: 'United Kingdom',
     subjects: ['Mathematics', 'Physics'],
@@ -66,6 +68,7 @@ export const TUTORS = [
     verified: true,
   },
   {
+    id: 'tutor-2',
     name: 'James Okafor',
     country: 'Nigeria',
     subjects: ['Chemistry'],
@@ -77,6 +80,7 @@ export const TUTORS = [
     verified: true,
   },
   {
+    id: 'tutor-3',
     name: 'Mei Lin',
     country: 'Singapore',
     subjects: ['Mandarin', 'English'],
