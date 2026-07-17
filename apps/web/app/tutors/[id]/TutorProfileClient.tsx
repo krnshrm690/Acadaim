@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect } from 'react';
+import { recordTutorView } from '@/lib/recentlyViewedTutors';
 import type { Tutor } from '../data';
 import { AboutSection } from './AboutSection';
 import { AvailabilitySection } from './AvailabilitySection';
@@ -20,6 +22,10 @@ export function TutorProfileClient({
   profile: TutorProfile;
   similarTutors: Tutor[];
 }) {
+  useEffect(() => {
+    recordTutorView(profile.id);
+  }, [profile.id]);
+
   return (
     <div className="wrap profile-wrap">
       <div className="profile-layout">

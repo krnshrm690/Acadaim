@@ -16,6 +16,7 @@ test.describe('basic navigation', () => {
     '/trial',
     '/book',
     '/student',
+    '/dashboard',
     '/tutors',
     '/tutors/tutor-1',
     '/ds-check',

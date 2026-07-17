@@ -184,9 +184,11 @@ export function BookingConfirmationClient() {
         </DsCard>
 
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          <DsButton variant="outline" size="lg" disabled style={{ flex: 1 }}>
-            Go to Dashboard
-          </DsButton>
+          <Link href="/dashboard" style={{ textDecoration: 'none', flex: 1 }}>
+            <DsButton variant="outline" size="lg" fullWidth>
+              Go to Dashboard
+            </DsButton>
+          </Link>
           <Link href="/tutors" style={{ textDecoration: 'none', flex: 1 }}>
             <DsButton variant="accent" size="lg" fullWidth>
               Browse More Tutors

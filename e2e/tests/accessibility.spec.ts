@@ -1,5 +1,19 @@
+import { randomUUID } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function signUp(page: Page): Promise<void> {
+  const email = `e2e-a11y-${randomUUID()}@acadaim.dev`;
+  await page.goto('/signup');
+  await page.getByLabel('Full name').fill('A11y Student');
+  await page.getByLabel('Email').fill(email);
+  await page.getByText('Choose an account type').click();
+  await page.getByText('Student', { exact: true }).click();
+  await page.getByLabel('Password', { exact: true }).fill('correct horse battery staple');
+  await page.getByLabel('Confirm password').fill('correct horse battery staple');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForURL('**/student', { timeout: 15_000 });
+}
 
 /**
  * Accessibility smoke tests — Engineering Standards §9 (axe + Playwright,
@@ -128,6 +142,58 @@ test.describe('accessibility @a11y', () => {
     await page.waitForURL('**/book/review');
     await page.getByRole('button', { name: 'Confirm Booking' }).click();
     await page.waitForURL('**/book/confirmation');
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  // Sprint 1.6 — the sidebar/nav links are real <a> elements, the
+  // notifications panel is a labelled region (not a complex ARIA widget),
+  // and form fields on /dashboard/profile use native <select>/<textarea>
+  // for the same reason as /tutors and /book above.
+  test('dashboard home has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUp(page);
+    await page.goto('/dashboard', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('dashboard bookings page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUp(page);
+    await page.goto('/dashboard/bookings', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('dashboard favourites page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUp(page);
+    await page.goto('/dashboard/favourites', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('dashboard profile page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUp(page);
+    await page.goto('/dashboard/profile', { waitUntil: 'networkidle' });
 
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
 
