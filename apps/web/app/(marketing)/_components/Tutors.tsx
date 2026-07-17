@@ -44,7 +44,7 @@ export function Tutors() {
             Every tutor is interviewed, credential-checked and rated by real students.
           </p>
         </div>
-        <Link href={MARKETING_PATHS.signup} style={{ textDecoration: 'none' }}>
+        <Link href={MARKETING_PATHS.tutorsPage} style={{ textDecoration: 'none' }}>
           <DsButton
             variant="outline"
             size="md"
@@ -108,7 +108,10 @@ export function Tutors() {
                     /hr
                   </span>
                 </span>
-                <Link href={MARKETING_PATHS.signup} style={{ textDecoration: 'none' }}>
+                <Link
+                  href={`${MARKETING_PATHS.tutorsPage}?q=${encodeURIComponent(tutor.name)}`}
+                  style={{ textDecoration: 'none' }}
+                >
                   <DsButton variant="primary" size="sm">
                     View Profile
                   </DsButton>

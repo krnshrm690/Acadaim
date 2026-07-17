@@ -4,6 +4,8 @@ export const MARKETING_PATHS = {
   home: '/',
   subjects: '/#subjects',
   tutors: '/#tutors',
+  /** The real Tutor Discovery listing (Sprint 1.3) — distinct from `tutors`, the in-page anchor. */
+  tutorsPage: '/tutors',
   stories: '/#stories',
   trial: '/trial',
   login: '/login',

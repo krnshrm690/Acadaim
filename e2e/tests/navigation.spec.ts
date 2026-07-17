@@ -15,6 +15,7 @@ test.describe('basic navigation', () => {
     '/forgot-password',
     '/trial',
     '/student',
+    '/tutors',
     '/ds-check',
   ]) {
     test(`${route} resolves without a 404`, async ({ page }) => {

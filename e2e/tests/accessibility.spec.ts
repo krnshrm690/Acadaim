@@ -50,6 +50,20 @@ test.describe('accessibility @a11y', () => {
 
     expect(results.violations, formatViolations(results.violations)).toEqual([]);
   });
+
+  // Sprint 1.3 — every filter control on /tutors is a native <select>,
+  // <input type="radio">, or <input type="checkbox"> (see FilterControls.tsx)
+  // specifically to avoid the DsSelect/DsCheckbox/DsSwitch keyboard gaps
+  // documented above, so unlike /signup this page should be fully clean.
+  test('tutor discovery page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    await page.goto('/tutors', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
 });
 
 function formatViolations(
