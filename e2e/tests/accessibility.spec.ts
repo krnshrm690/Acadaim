@@ -11,27 +11,52 @@ test.describe('accessibility @a11y', () => {
 
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
 
-    expect(
-      results.violations,
-      formatViolations(results.violations),
-    ).toEqual([]);
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
   });
 
-  test('design-system showcase has no automatically-detectable WCAG 2.1 A/AA violations', async ({ page }) => {
+  test('design-system showcase has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
     await page.goto('/ds-check', { waitUntil: 'networkidle' });
 
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
 
-    expect(
-      results.violations,
-      formatViolations(results.violations),
-    ).toEqual([]);
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  // /signup is deliberately not checked here: its account-type field uses
+  // DsSelect, a vendored bundle component whose trigger is a plain <button>
+  // with no aria-expanded/aria-haspopup and whose options are unlabelled
+  // <div>s (packages/design-system/vendor/ds-bundle.js, Select.jsx) — a real,
+  // pre-existing defect this Sprint (1.1) doesn't touch the vendor bundle to
+  // fix. DsInput, used everywhere below, forwards an explicit aria-label.
+  test('login page has no automatically-detectable WCAG 2.1 A/AA violations', async ({ page }) => {
+    await page.goto('/login', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('forgot-password page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    await page.goto('/forgot-password', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
   });
 });
 
-function formatViolations(violations: Array<{ id: string; help: string; nodes: Array<{ target: unknown }> }>): string {
+function formatViolations(
+  violations: Array<{ id: string; help: string; nodes: Array<{ target: unknown }> }>,
+): string {
   if (violations.length === 0) return '';
   return violations
-    .map((v) => `${v.id}: ${v.help} (${v.nodes.length} node(s): ${JSON.stringify(v.nodes.map((n) => n.target))})`)
+    .map(
+      (v) =>
+        `${v.id}: ${v.help} (${v.nodes.length} node(s): ${JSON.stringify(v.nodes.map((n) => n.target))})`,
+    )
     .join('\n');
 }

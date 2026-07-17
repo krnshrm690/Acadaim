@@ -40,17 +40,20 @@ model Account {
 }
 
 model User {
-  id        String     @id @default(uuid())
-  accountId String     @map("account_id")
-  email     String     @unique
-  name      String
-  role      Role
-  locale    String     @default("en")
-  market    String
-  avatarUrl String?    @map("avatar_url")
-  status    UserStatus @default(active)
-  createdAt DateTime   @default(now()) @map("created_at")
-  updatedAt DateTime   @updatedAt @map("updated_at")
+  id           String     @id @default(uuid())
+  accountId    String     @map("account_id")
+  email        String     @unique
+  name         String
+  role         Role
+  locale       String     @default("en")
+  market       String
+  avatarUrl    String?    @map("avatar_url")
+  status       UserStatus @default(active)
+  /// Credentials-provider password hash (bcrypt). Null for accounts that have
+  /// never set a password (e.g. future OAuth-only sign-in) — Sprint 1.1.
+  passwordHash String?    @map("password_hash")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
 
   account      Account       @relation(fields: [accountId], references: [id])
   tutorProfile TutorProfile?
@@ -78,12 +81,12 @@ model TutorProfile {
 }
 
 model Student {
-  userId      String   @id @map("user_id")
-  grade       String?
-  guardianId  String?  @map("guardian_id")
-  goals       String[]
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  userId     String   @id @map("user_id")
+  grade      String?
+  guardianId String?  @map("guardian_id")
+  goals      String[]
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
 
   user     User  @relation("StudentUser", fields: [userId], references: [id])
   guardian User? @relation("StudentGuardian", fields: [guardianId], references: [id])

@@ -1,11 +1,13 @@
-import { ComingSoon } from '@/components/ComingSoon';
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import { LoginForm } from './LoginForm';
+
+export const metadata: Metadata = { title: 'Sign in' };
 
 export default function LoginPage() {
   return (
-    <ComingSoon
-      title="Sign in is not wired up yet"
-      description="Auth.js sessions and RBAC land with Identity & Access"
-      epic="Epic B"
-    />
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }

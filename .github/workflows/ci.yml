@@ -18,6 +18,9 @@ on:
 
 env:
   DATABASE_URL: postgresql://acadaim:acadaim@localhost:5432/acadaim_ci
+  # Sprint 1.1 — signing secret for NextAuth JWTs. A fixed CI-only value is
+  # fine: it never protects anything beyond this run's ephemeral Postgres.
+  NEXTAUTH_SECRET: ci-only-secret-not-used-anywhere-else
 
 jobs:
   install-typecheck:
@@ -113,6 +116,18 @@ jobs:
   e2e:
     name: 6a. E2E (Playwright)
     runs-on: ubuntu-latest
+    # Sprint 1.1 added real login/sign-up flows to this suite (packages/db
+    # backed, no adapter) — a live Postgres is required, unlike before.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: acadaim
+          POSTGRES_PASSWORD: acadaim
+          POSTGRES_DB: acadaim_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U acadaim" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -121,8 +136,9 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @acadaim/db migrate:deploy
       - run: pnpm --filter @acadaim/e2e exec playwright install --with-deps chromium
-      - run: pnpm --filter @acadaim/e2e test -- --grep-invert "@a11y"
+      - run: pnpm --filter @acadaim/e2e test
 
   accessibility:
     name: 6b. Accessibility (axe)
