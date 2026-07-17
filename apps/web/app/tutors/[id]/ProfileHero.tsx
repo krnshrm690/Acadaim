@@ -6,7 +6,7 @@ import { useSavedTutors } from './useSavedTutors';
 import type { TutorProfile } from './profileData';
 
 export function ProfileHero({ profile }: { profile: TutorProfile }) {
-  const bookTrial = useBookTrialCta();
+  const bookTrial = useBookTrialCta(profile.id);
   const { isSaved, toggleSave } = useSavedTutors();
   const saved = isSaved(profile.id);
 

@@ -273,6 +273,48 @@
   }
 }
 
+/* Sprint 1.5 — booking calendar day/time buttons. Plain <button>s (not
+   DsSelectableTile/DsTag) so keyboard focus, Enter/Space activation, and
+   aria-pressed all come from the browser for free. */
+.availability-date-button,
+.availability-time-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  min-width: 64px;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-input);
+  cursor: pointer;
+}
+
+.availability-time-button {
+  min-width: 96px;
+  flex-direction: row;
+  font: var(--text-body-sm-medium);
+}
+
+.availability-date-button:hover,
+.availability-time-button:hover {
+  border-color: var(--brand-secondary);
+}
+
+.availability-date-button[data-selected],
+.availability-time-button[data-selected] {
+  border-color: var(--brand-secondary);
+  background: var(--bg-accent-subtle);
+  color: var(--brand-secondary);
+}
+
+.availability-date-button:focus-visible,
+.availability-time-button:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
 .footer-grid {
   display: grid;
   grid-template-columns: 1.5fr repeat(3, 1fr);
