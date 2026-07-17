@@ -1,9 +1,15 @@
 name: CI
 
 # Engineering Standards §10 — 8-stage pipeline, any red stage blocks merge.
-# Stage 6 (E2E + a11y) is a placeholder: no Playwright suite exists yet
-# (Repository Build Order Phase 9 hasn't started). Every other stage runs
-# for real against this PR.
+#
+# Stage 6 is split into two real jobs: `e2e` (navigation/homepage/design-system
+# render checks — green) and `accessibility` (axe against the same pages).
+# The accessibility job is EXPECTED TO FAIL right now: it found 13+ genuine
+# WCAG 2 AA color-contrast violations baked into the vendored design-system
+# bundle (e.g. white text on the Emerald-500 "accent" button, 2.53:1 where
+# 4.5:1 is required — see packages/design-system/vendor/ds-bundle.js). That's
+# a real defect in the design system's color choices, not a test bug, and not
+# something to route around here — see Sprint 0.5 Validation Report.
 
 on:
   push:
@@ -91,11 +97,46 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm turbo run build
 
-  e2e-a11y:
-    name: 6. E2E + a11y (placeholder — no suite yet)
+  storybook-build:
+    name: Storybook build
     runs-on: ubuntu-latest
     steps:
-      - run: echo "No Playwright/axe suite yet — Repository Build Order Phase 9. Add e2e/ before this stage does anything."
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @acadaim/storybook build
+
+  e2e:
+    name: 6a. E2E (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @acadaim/e2e exec playwright install --with-deps chromium
+      - run: pnpm --filter @acadaim/e2e test -- --grep-invert "@a11y"
+
+  accessibility:
+    name: 6b. Accessibility (axe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @acadaim/e2e exec playwright install --with-deps chromium
+      - run: pnpm --filter @acadaim/e2e test:a11y
 
   migration-check:
     name: 7. Migration check
@@ -131,4 +172,10 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm audit --audit-level=critical || true # tune once a baseline exists
+      # Hard gate — no `|| true`. Critical findings block merge. This caught
+      # two real critical CVEs during Sprint 0.5 (Next.js middleware auth
+      # bypass, GHSA-f82v-jwr5-mffw; Vitest UI arbitrary file read,
+      # GHSA-5xrq-8626-4rwp) — both fixed by version bumps, not suppressed.
+      # 7 high-severity transitive findings remain and are tracked but not
+      # blocking at this threshold; ratchet --audit-level down once cleared.
+      - run: pnpm audit --audit-level=critical

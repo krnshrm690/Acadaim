@@ -28,6 +28,10 @@ Component Library.md in the source design project for the canonical spec.
   light-only today; dark resolves to the same values until Design Systems
   ships a dark ramp (see the file's doc comment).
 
+## Storybook
+
+`apps/storybook` has a story for every one of the 46 components (`apps/storybook/stories/<group>/<Name>.stories.tsx`), grouped to match this package's own `components/` layout. Its `.storybook/preview.tsx` decorator waits on the same `loadDesignSystemBundle()` bridge documented below before rendering, and `.storybook/main.ts` disables Vite's CSS code-splitting to work around a Storybook 8 static-build bug (dynamically-preloaded CSS chunks intermittently failing to load — see that file's comment). Run `pnpm --filter @acadaim/storybook dev` locally or `build` for the static export CI checks.
+
 ## Known gap (tracked, not silently patched)
 
 The bundle only renders client-side, after the browser evaluates it — there

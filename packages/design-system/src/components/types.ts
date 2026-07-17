@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ChangeEventHandler, CSSProperties, ReactNode } from 'react';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'accent';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -161,5 +161,298 @@ export interface AccordionItem {
 
 export interface AccordionProps {
   items: AccordionItem[];
+  style?: CSSProperties;
+}
+
+// ---------------------------------------------------------------- forms
+
+export interface CheckboxProps {
+  label?: string;
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+  disabled?: boolean;
+  style?: CSSProperties;
+}
+
+export type RadioProps = CheckboxProps;
+
+export interface SwitchProps {
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+  disabled?: boolean;
+  label?: string;
+  style?: CSSProperties;
+}
+
+export interface IconButtonProps {
+  icon: ReactNode;
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'ghost' | 'filled';
+  label: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  style?: CSSProperties;
+}
+
+export interface InputProps {
+  label?: string;
+  placeholder?: string;
+  type?: string;
+  value?: string;
+  onChange?: ChangeEventHandler<HTMLInputElement>;
+  error?: string;
+  hint?: string;
+  icon?: ReactNode;
+  disabled?: boolean;
+  required?: boolean;
+  style?: CSSProperties;
+}
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+export interface SelectProps {
+  label?: string;
+  options?: SelectOption[];
+  value?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  style?: CSSProperties;
+}
+
+export interface SelectableTileProps {
+  children?: ReactNode;
+  selected?: boolean;
+  icon?: ReactNode;
+  onClick?: () => void;
+  align?: 'row' | 'column';
+  style?: CSSProperties;
+}
+
+// ---------------------------------------------------------------- feedback
+
+export interface BottomSheetProps {
+  open: boolean;
+  title?: string;
+  onClose?: () => void;
+  /** Percent height (number) or a raw CSS size string. */
+  snap?: number | string;
+  children?: ReactNode;
+  style?: CSSProperties;
+}
+
+export interface DialogProps {
+  open: boolean;
+  title?: string;
+  children?: ReactNode;
+  footer?: ReactNode;
+  onClose?: () => void;
+  width?: number;
+}
+
+export interface TagProps {
+  children?: ReactNode;
+  selected?: boolean;
+  onClick?: () => void;
+  style?: CSSProperties;
+}
+
+export type ToastTone = 'info' | 'success' | 'warning' | 'danger';
+
+export interface ToastProps {
+  title: string;
+  description?: string;
+  tone?: ToastTone;
+  onClose?: () => void;
+  style?: CSSProperties;
+}
+
+export interface TooltipProps {
+  children?: ReactNode;
+  content: ReactNode;
+  side?: 'top' | 'bottom' | 'left' | 'right';
+  delay?: number;
+}
+
+// ---------------------------------------------------------------- navigation
+
+export interface NavItem {
+  key: string;
+  label: string;
+  icon?: ReactNode;
+  active?: boolean;
+  divider?: boolean;
+}
+
+export interface BottomNavProps {
+  items?: NavItem[];
+  activeKey?: string;
+  onSelect?: (key: string) => void;
+  style?: CSSProperties;
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface BreadcrumbsProps {
+  items?: BreadcrumbItem[];
+  style?: CSSProperties;
+}
+
+export interface CommandPaletteItem {
+  label: string;
+  hint?: string;
+  icon?: ReactNode;
+  onSelect?: () => void;
+}
+
+export interface CommandPaletteGroup {
+  label: string;
+  items: CommandPaletteItem[];
+}
+
+export interface CommandPaletteProps {
+  open: boolean;
+  onClose?: () => void;
+  groups?: CommandPaletteGroup[];
+  placeholder?: string;
+}
+
+export interface PaginationProps {
+  page?: number;
+  totalPages?: number;
+  onChange?: (page: number) => void;
+  style?: CSSProperties;
+}
+
+export interface SidebarProps {
+  brand?: string;
+  items?: NavItem[];
+  activeKey?: string;
+  onSelect?: (key: string) => void;
+  footer?: ReactNode;
+  collapsed?: boolean;
+  onToggle?: () => void;
+  style?: CSSProperties;
+}
+
+// ---------------------------------------------------------------- dashboard
+
+export interface AiMessage {
+  role: 'user' | 'assistant';
+  text: string;
+}
+
+export interface AIPanelProps {
+  open?: boolean;
+  onToggle?: () => void;
+  messages?: AiMessage[];
+  style?: CSSProperties;
+}
+
+export interface AnalyticsCardProps {
+  label: string;
+  value: string | number;
+  previous?: string | number;
+  trend?: number;
+  period?: string;
+  icon?: ReactNode;
+  style?: CSSProperties;
+}
+
+export type DashboardCardSize = 'sm' | 'md' | 'lg' | 'auto';
+
+export interface DashboardCardProps {
+  title?: string;
+  description?: string;
+  action?: ReactNode;
+  footer?: ReactNode;
+  size?: DashboardCardSize;
+  divider?: boolean;
+  children?: ReactNode;
+  style?: CSSProperties;
+}
+
+export interface QuickActionProps {
+  icon?: ReactNode;
+  label: string;
+  onClick?: () => void;
+  tone?: 'default' | 'primary';
+  style?: CSSProperties;
+}
+
+export interface SkeletonProps {
+  width?: number | string;
+  height?: number | string;
+  radius?: string;
+  style?: CSSProperties;
+}
+
+export interface TopBarProps {
+  search?: boolean;
+  searchPlaceholder?: string;
+  onSearch?: (query: string) => void;
+  children?: ReactNode;
+  style?: CSSProperties;
+}
+
+// ---------------------------------------------------------------- education
+
+export interface LessonCardProps {
+  subject: string;
+  tutor: string;
+  tutorPhoto?: string;
+  time: string;
+  date: string;
+  status?: 'upcoming' | 'completed' | 'cancelled';
+  onJoin?: () => void;
+  style?: CSSProperties;
+}
+
+export interface StepperProps {
+  steps?: string[];
+  current?: number;
+  style?: CSSProperties;
+}
+
+// ---------------------------------------------------------------- ai
+
+export type BackgroundPatternVariant = 'grid' | 'dots' | 'none';
+
+export interface BackgroundPatternProps {
+  variant?: BackgroundPatternVariant;
+  color?: string;
+  size?: number;
+  opacity?: number;
+  children?: ReactNode;
+  style?: CSSProperties;
+}
+
+export interface CitationChipProps {
+  source?: string;
+  label: string;
+  href?: string;
+  style?: CSSProperties;
+}
+
+export interface FollowUpChip {
+  label: string;
+  icon?: ReactNode;
+}
+
+export interface FollowUpChipsProps {
+  /** Up to 6 render — plain strings or `{ label, icon }`. */
+  chips?: Array<string | FollowUpChip>;
+  onSelect?: (label: string) => void;
+  style?: CSSProperties;
+}
+
+export interface ThinkingDotsProps {
+  label?: string;
   style?: CSSProperties;
 }

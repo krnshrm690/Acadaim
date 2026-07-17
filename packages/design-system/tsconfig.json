@@ -1,10 +1,7 @@
 {
   "extends": "@acadaim/config/tsconfig/nextjs.json",
   "compilerOptions": {
-    "outDir": "dist",
-    "rootDir": "src",
-    "noEmit": false,
     "jsx": "react-jsx"
   },
-  "include": ["src"]
+  "include": ["src", "vitest.setup.ts"]
 }
