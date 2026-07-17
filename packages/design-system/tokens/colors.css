@@ -78,7 +78,7 @@
   --blue-600: var(--secondary-600);
   --blue-100: var(--secondary-100);
   --blue-50:  var(--secondary-50);
-  --emerald-700: var(--accent-600);
+  --emerald-700: var(--accent-700); /* v1.0.1: was --accent-600 (#0F9E70, 3.01:1 on accent-subtle). Now #047857 → 4.84:1 (AA). */
   --emerald-600: var(--accent-500);
   --emerald-100: var(--accent-100);
   --slate-50:  var(--neutral-50);
@@ -110,8 +110,9 @@
 
   /* Text */
   --text-primary: #111827;
-  --text-secondary: var(--neutral-500);
+  --text-secondary: var(--neutral-600); /* v1.0.1: was --neutral-500 (#64748B, 4.35:1 on --bg-surface-secondary). Now #475569 → ~7:1 (AA on every surface). */
   --text-inverse: var(--white);
+  --text-on-accent: var(--primary-900); /* v1.0.1: label for solid-emerald fills. White-on-#10B981 was 2.54:1 (fail); navy → 7.14:1. Keeps the emerald fill unchanged. */
   --text-inverse-secondary: var(--neutral-300);
   --border-inverse-subtle: rgba(255, 255, 255, 0.3);
   --text-link: var(--secondary-600);

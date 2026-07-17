@@ -77,6 +77,7 @@ module.exports = {
         'text-primary': 'var(--text-primary)',
         'text-secondary': 'var(--text-secondary)',
         'text-inverse': 'var(--text-inverse)',
+        'text-on-accent': 'var(--text-on-accent)', // v1.0.1
         'text-link': 'var(--text-link)',
         'border-default': 'var(--border-default)',
         'border-strong': 'var(--border-strong)',

@@ -1973,7 +1973,7 @@ const variants = {
   },
   accent: {
     background: 'var(--brand-accent)',
-    color: 'var(--text-inverse)',
+    color: 'var(--text-on-accent)',
     border: '1px solid transparent'
   }
 };

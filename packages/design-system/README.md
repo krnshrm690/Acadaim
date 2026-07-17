@@ -1,9 +1,11 @@
 # @acadaim/design-system
 
-Binds the frozen Acadaim design system (tokens + the 46-component bundle,
+Binds the Acadaim design system (tokens + the 46-component bundle,
 namespace `AcadaimDesignSystem_fced7e`) from the Claude Design project into
 `apps/web`. **Never re-styled or forked** — see Design Tokens.md and
 Component Library.md in the source design project for the canonical spec.
+
+**Current version: 1.0.1** (July 17, 2026) — see `docs/adr/0003-design-system-v1.0.1-token-upgrade.md`.
 
 ## What's here
 
@@ -20,10 +22,8 @@ Component Library.md in the source design project for the canonical spec.
   `lucide`/`recharts`, then evaluates the vendored bundle for its side
   effect of populating the global namespace.
 - `src/create-ds-component.tsx` + `src/components/` — typed React wrappers.
-  17 of the 46 components have hand-written prop interfaces (transcribed
-  from the bundle's own destructured signatures); the rest are exported
-  through the same factory with a generic `DsComponentProps` until they're
-  actually consumed by a screen — extend `components/types.ts` at that point.
+  All 46 components have hand-written prop interfaces (transcribed from the
+  bundle's own destructured signatures) in `components/types.ts`.
 - `src/theme/ThemeProvider.tsx` — light/dark switch. The frozen token set is
   light-only today; dark resolves to the same values until Design Systems
   ships a dark ramp (see the file's doc comment).

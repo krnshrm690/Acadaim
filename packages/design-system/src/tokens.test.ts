@@ -23,8 +23,17 @@ describe('tokens/colors.css', () => {
   it('defines the semantic aliases components consume by default', () => {
     expect(css).toMatch(/--brand-primary:\s*var\(--primary-900\);/);
     expect(css).toMatch(/--bg-page:\s*var\(--white\);/);
-    expect(css).toMatch(/--text-secondary:\s*var\(--neutral-500\);/);
+    // v1.0.1: darkened one slate step (from --neutral-500) for AA on every surface.
+    expect(css).toMatch(/--text-secondary:\s*var\(--neutral-600\);/);
     expect(css).toMatch(/--border-default:\s*var\(--neutral-200\);/);
+  });
+
+  it('v1.0.1: --text-on-accent gives solid-Emerald fills an AA-passing label color', () => {
+    expect(css).toMatch(/--text-on-accent:\s*var\(--primary-900\);/);
+  });
+
+  it('v1.0.1: legacy --emerald-700 retargets to --accent-700 for AA on accent-subtle', () => {
+    expect(css).toMatch(/--emerald-700:\s*var\(--accent-700\);/);
   });
 
   it('never defines more than one accent ramp — restraint is the brand', () => {
