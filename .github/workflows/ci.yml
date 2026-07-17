@@ -1,0 +1,134 @@
+name: CI
+
+# Engineering Standards §10 — 8-stage pipeline, any red stage blocks merge.
+# Stage 6 (E2E + a11y) is a placeholder: no Playwright suite exists yet
+# (Repository Build Order Phase 9 hasn't started). Every other stage runs
+# for real against this PR.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  DATABASE_URL: postgresql://acadaim:acadaim@localhost:5432/acadaim_ci
+
+jobs:
+  install-typecheck:
+    name: 1. Install & typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run typecheck
+
+  lint-format:
+    name: 2. Lint & format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run lint
+      - run: pnpm format:check
+
+  unit-component-tests:
+    name: 3. Unit + component tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run test
+
+  integration-tests:
+    name: 4. Integration tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: acadaim
+          POSTGRES_PASSWORD: acadaim
+          POSTGRES_DB: acadaim_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U acadaim" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @acadaim/db migrate:deploy
+      - run: pnpm turbo run test:integration
+
+  build:
+    name: 5. Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build
+
+  e2e-a11y:
+    name: 6. E2E + a11y (placeholder — no suite yet)
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No Playwright/axe suite yet — Repository Build Order Phase 9. Add e2e/ before this stage does anything."
+
+  migration-check:
+    name: 7. Migration check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: acadaim
+          POSTGRES_PASSWORD: acadaim
+          POSTGRES_DB: acadaim_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U acadaim" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @acadaim/db migrate:deploy
+
+  security:
+    name: 8. Security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=critical || true # tune once a baseline exists

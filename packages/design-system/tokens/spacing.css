@@ -1,0 +1,30 @@
+:root {
+  /* 8-point spacing system */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Grid */
+  --grid-max-width: 1280px;
+  --grid-columns: 12;
+  --grid-gutter: var(--space-6);
+
+  /* Breakpoints (reference values, used in media queries) */
+  --bp-mobile-sm: 320px;
+  --bp-mobile: 390px;
+  --bp-mobile-lg: 430px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-desktop-lg: 1280px;
+  --bp-desktop-xl: 1440px;
+}

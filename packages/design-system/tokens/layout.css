@@ -1,0 +1,60 @@
+:root {
+  /* ============================================================
+     DASHBOARD LAYOUT TOKENS
+     ============================================================ */
+  --layout-max-width: 1440px;
+  --layout-content-width: 1320px;
+
+  --sidebar-expanded: 280px;
+  --sidebar-collapsed: 88px;
+  --topbar-height: 72px;
+
+  --content-pad-desktop: 32px;
+  --content-pad-tablet: 24px;
+  --content-pad-mobile: 16px;
+
+  /* Dashboard card heights */
+  --card-h-sm: 180px;
+  --card-h-md: 280px;
+  --card-h-lg: 420px;
+
+  /* Dashboard card spacing */
+  --card-gap-desktop: 24px;
+  --card-gap-mobile: 16px;
+  --card-pad: 24px;
+  --card-header-gap: 16px;
+  --card-content-gap: 12px;
+  --card-footer-gap: 16px;
+
+  /* Charts */
+  --chart-height: 280px;
+  --chart-margin: 24px;
+
+  /* Tables */
+  --table-row-height: 56px;
+  --table-col-padding: 20px;
+
+  /* AI panel */
+  --ai-panel-width: 420px;
+
+  /* Mobile / touch */
+  --touch-min: 44px;
+  --touch-preferred: 48px;
+  --touch-cta: 52px;
+  --touch-gap-min: 8px;
+  --mobile-topbar-height: 64px;
+  --bottomnav-height: 64px;
+  --margin-mobile: 16px;
+  --margin-tablet: 24px;
+  --margin-desktop: 32px;
+  /* Safe-area insets (fall back to 0 off-device) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-bottom-pad: 24px;
+
+  /* Dashboard-specific motion (per dashboard standards) */
+  --motion-sidebar: 250ms;
+  --motion-drawer: 220ms;
+  --motion-toast: 180ms;
+  --motion-chart: 400ms;
+}

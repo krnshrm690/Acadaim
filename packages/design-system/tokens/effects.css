@@ -1,0 +1,51 @@
+:root {
+  /* Radius — scale */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  /* Radius — semantic aliases */
+  --radius-button: var(--radius-md);
+  --radius-input: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-dialog: var(--radius-lg);
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.10);
+  --shadow-focus: 0 0 0 4px rgba(37, 99, 235, 0.15);
+
+  /* Motion — duration scale */
+  --motion-instant: 75ms;
+  --motion-hover: 100ms;
+  --motion-micro: 150ms;
+  --motion-fast: 200ms;
+  --motion-small: 180ms;
+  --motion-medium: 250ms;
+  --motion-slow: 300ms;
+  --motion-layout: 350ms;
+  --motion-reveal: 400ms;
+  --motion-progress: 500ms;
+  --motion-counter: 800ms;
+  --motion-ai-token: 40ms;
+  /* Motion — easing */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-entrance: var(--ease-out);
+  --ease-exit: var(--ease-in);
+  /* Motion — legacy duration aliases */
+  --duration-fast: var(--motion-hover);
+  --duration-base: var(--motion-fast);
+  --duration-medium: var(--motion-medium);
+  --duration-slow: var(--motion-slow);
+
+  /* Hover / press transforms */
+  --hover-scale: 1.02;
+  --hover-lift: -2px;
+  --press-scale: 0.98;
+
+  /* Touch target minimum */
+  --touch-target-min: 44px;
+}

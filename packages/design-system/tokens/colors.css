@@ -1,0 +1,132 @@
+:root {
+  /* ============================================================
+     COLOR TOKENS — numbered ramps (primary.50 → --primary-50)
+     ============================================================ */
+
+  /* Primary — Deep Navy */
+  --primary-50:  #F5F7FA;
+  --primary-100: #E6EBF2;
+  --primary-200: #C7D2E0;
+  --primary-300: #9FB0C6;
+  --primary-400: #6B82A3;
+  --primary-500: #43597E;
+  --primary-600: #2C4062;
+  --primary-700: #1E2D48;
+  --primary-800: #16223A;
+  --primary-900: #0F172A;
+  --primary-950: #0B1120;
+
+  /* Secondary — Royal Blue */
+  --secondary-50:  #EFF6FF;
+  --secondary-100: #DBEAFE;
+  --secondary-200: #BFDBFE;
+  --secondary-300: #93C5FD;
+  --secondary-400: #60A5FA;
+  --secondary-500: #3B82F6;
+  --secondary-600: #2563EB;
+  --secondary-700: #1D4ED8;
+  --secondary-800: #1E40AF;
+  --secondary-900: #1E3A8A;
+  --secondary-950: #172554;
+
+  /* Accent — Emerald (the ONE accent — use sparingly) */
+  --accent-50:  #ECFDF5;
+  --accent-100: #D1FAE5;
+  --accent-200: #A7F3D0;
+  --accent-300: #6EE7B7;
+  --accent-400: #34D399;
+  --accent-500: #10B981;
+  --accent-600: #0F9E70;
+  --accent-700: #047857;
+  --accent-800: #065F46;
+  --accent-900: #064E3B;
+  --accent-950: #022C22;
+
+  /* Neutral — Slate */
+  --neutral-50:  #F8FAFC;
+  --neutral-100: #F1F5F9;
+  --neutral-200: #E2E8F0;
+  --neutral-300: #CBD5E1;
+  --neutral-400: #94A3B8;
+  --neutral-500: #64748B;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1E293B;
+  --neutral-900: #0F172A;
+  --neutral-950: #020617;
+
+  /* Feedback ramps (subtle bg → base) */
+  --success-50:  #F0FDF4;
+  --success-500: #22C55E;
+  --success-700: #15803D;
+  --warning-50:  #FFFBEB;
+  --warning-500: #F59E0B;
+  --warning-700: #B45309;
+  --danger-50:   #FEF2F2;
+  --danger-500:  #EF4444;
+  --danger-700:  #B91C1C;
+
+  --white: #FFFFFF;
+
+  /* ============================================================
+     LEGACY ALIASES — keep older names resolving to the ramps
+     ============================================================ */
+  --navy-950: var(--primary-950);
+  --navy-900: var(--primary-900);
+  --navy-800: var(--neutral-800);
+  --blue-700: var(--secondary-700);
+  --blue-600: var(--secondary-600);
+  --blue-100: var(--secondary-100);
+  --blue-50:  var(--secondary-50);
+  --emerald-700: var(--accent-600);
+  --emerald-600: var(--accent-500);
+  --emerald-100: var(--accent-100);
+  --slate-50:  var(--neutral-50);
+  --slate-100: var(--neutral-100);
+  --slate-200: var(--neutral-200);
+  --slate-300: var(--neutral-300);
+  --slate-500: var(--neutral-500);
+  --slate-900: #111827;
+  --green-500: var(--success-500);
+  --amber-500: var(--warning-500);
+  --red-500:   var(--danger-500);
+
+  /* ============================================================
+     SEMANTIC ALIASES
+     ============================================================ */
+  /* Brand */
+  --brand-primary: var(--primary-900);
+  --brand-secondary: var(--secondary-600);
+  --brand-secondary-hover: var(--secondary-700);
+  --brand-accent: var(--accent-500);
+
+  /* Surfaces */
+  --bg-page: var(--white);
+  --bg-surface: var(--neutral-50);
+  --bg-surface-secondary: var(--neutral-100);
+  --bg-inverse: var(--primary-900);
+  --bg-accent-subtle: var(--accent-100);
+  --bg-brand-subtle: var(--secondary-50);
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: var(--neutral-500);
+  --text-inverse: var(--white);
+  --text-inverse-secondary: var(--neutral-300);
+  --border-inverse-subtle: rgba(255, 255, 255, 0.3);
+  --text-link: var(--secondary-600);
+  --text-link-hover: var(--secondary-700);
+
+  /* Borders */
+  --border-default: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+  --border-focus: var(--secondary-600);
+
+  /* Feedback */
+  --color-success: var(--success-500);
+  --color-warning: var(--warning-500);
+  --color-danger: var(--danger-500);
+  --color-success-bg: var(--success-50);
+  --color-warning-bg: var(--warning-50);
+  --color-danger-bg: var(--danger-50);
+}

@@ -1,0 +1,93 @@
+// Acadaim database schema — Engineering Architecture §3, Engineering Standards §7.
+//
+// Built in content-graph order (Repository Build Order Phase 4). This is
+// step 1 (identity) only: accounts, users, tutor_profiles, students. Catalog,
+// scheduling, learning, comms/commerce, and audit_log land in later stages —
+// see Repository Build Order.md for the full sequence. Every table gets id +
+// created_at + updated_at; money is integer minor units + currency; enums
+// mirror the TS unions in packages/types.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  student
+  parent
+  teacher
+  admin
+}
+
+enum UserStatus {
+  active
+  suspended
+  deleted
+}
+
+model Account {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  users User[]
+
+  @@map("accounts")
+}
+
+model User {
+  id        String     @id @default(uuid())
+  accountId String     @map("account_id")
+  email     String     @unique
+  name      String
+  role      Role
+  locale    String     @default("en")
+  market    String
+  avatarUrl String?    @map("avatar_url")
+  status    UserStatus @default(active)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  account      Account       @relation(fields: [accountId], references: [id])
+  tutorProfile TutorProfile?
+  student      Student?      @relation("StudentUser")
+  children     Student[]     @relation("StudentGuardian")
+
+  @@index([accountId])
+  @@map("users")
+}
+
+model TutorProfile {
+  userId         String    @id @map("user_id")
+  headline       String
+  bio            String
+  rateMinorUnits Int       @map("rate_minor_units")
+  currency       String    @db.Char(3)
+  rating         Float?
+  verifiedAt     DateTime? @map("verified_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("tutor_profiles")
+}
+
+model Student {
+  userId      String   @id @map("user_id")
+  grade       String?
+  guardianId  String?  @map("guardian_id")
+  goals       String[]
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user     User  @relation("StudentUser", fields: [userId], references: [id])
+  guardian User? @relation("StudentGuardian", fields: [guardianId], references: [id])
+
+  @@index([guardianId])
+  @@map("students")
+}

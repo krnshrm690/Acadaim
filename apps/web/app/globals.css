@@ -1,0 +1,23 @@
+/* Design-system tokens are the single source of truth — imported, never redefined. */
+@import '@acadaim/design-system/tokens/colors.css';
+@import '@acadaim/design-system/tokens/typography.css';
+@import '@acadaim/design-system/tokens/spacing.css';
+@import '@acadaim/design-system/tokens/layout.css';
+@import '@acadaim/design-system/tokens/effects.css';
+@import '@acadaim/design-system/tokens/base.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.wrap {
+  max-width: var(--grid-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-10);
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    padding: 0 var(--space-4);
+  }
+}
