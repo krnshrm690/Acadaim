@@ -1,5 +1,6 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { DsButton, DsIcon, DsSubjectCard } from '@acadaim/design-system';
 import { Section, SectionHead } from './Section';
@@ -13,7 +14,10 @@ export function Subjects() {
         title="Explore what you want to master"
         sub="From core curriculum to exam preparation, find a verified expert in minutes."
       />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
+      <div
+        className="grid-auto"
+        style={{ '--grid-cols': 3, '--grid-cols-tablet': 2 } as CSSProperties}
+      >
         {SUBJECTS.map((subject) => (
           <DsSubjectCard
             key={subject.name}
@@ -26,7 +30,12 @@ export function Subjects() {
       </div>
       <div style={{ marginTop: 40, textAlign: 'center' }}>
         <Link href={MARKETING_PATHS.trial} style={{ textDecoration: 'none' }}>
-          <DsButton variant="outline" size="md" icon={<DsIcon name="arrow-right" size={18} />} iconPosition="right">
+          <DsButton
+            variant="outline"
+            size="md"
+            icon={<DsIcon name="arrow-right" size={18} />}
+            iconPosition="right"
+          >
             View all subjects
           </DsButton>
         </Link>

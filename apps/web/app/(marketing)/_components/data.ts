@@ -4,11 +4,12 @@ export const MARKETING_PATHS = {
   home: '/',
   subjects: '/#subjects',
   tutors: '/#tutors',
-  pricing: '/#pricing',
-  resources: '/#faq',
-  about: '/#faq',
+  stories: '/#stories',
   trial: '/trial',
-  contact: '/#faq',
+  login: '/login',
+  signup: '/signup',
+  becomeTutor: '/signup?role=teacher',
+  contact: 'mailto:hello@acadaim.com',
 } as const;
 
 export const SUBJECTS = [
@@ -53,6 +54,7 @@ export const SUBJECTS = [
 export const TUTORS = [
   {
     name: 'Elena Petrova',
+    country: 'United Kingdom',
     subjects: ['Mathematics', 'Physics'],
     rating: 4.9,
     reviews: 212,
@@ -63,6 +65,7 @@ export const TUTORS = [
   },
   {
     name: 'James Okafor',
+    country: 'Nigeria',
     subjects: ['Chemistry'],
     rating: 4.8,
     reviews: 154,
@@ -73,6 +76,7 @@ export const TUTORS = [
   },
   {
     name: 'Mei Lin',
+    country: 'Singapore',
     subjects: ['Mandarin', 'English'],
     rating: 5.0,
     reviews: 98,
@@ -127,6 +131,46 @@ export const FEATURES = [
     title: 'Verified tutors',
     body: 'Every tutor passes an identity check, credential review and live teaching assessment.',
   },
+] as const;
+
+export const WHY_CHOOSE_US = [
+  {
+    icon: 'graduation-cap',
+    title: 'Expert Tutors',
+    body: 'Every tutor passes an identity check, credential review and live teaching assessment before joining.',
+  },
+  {
+    icon: 'calendar-clock',
+    title: 'Flexible Scheduling',
+    body: 'Book around school, work and time zones — reschedule free up to 24 hours ahead of any lesson.',
+  },
+  {
+    icon: 'globe',
+    title: 'Global Learning',
+    body: 'Learn with verified tutors from around the world, in the curriculum and language you need.',
+  },
+  {
+    icon: 'lock',
+    title: 'Secure Payments',
+    body: 'Pay per lesson or subscribe with encrypted, PCI-compliant checkout — cancel anytime, no hidden fees.',
+  },
+  {
+    icon: 'user-check',
+    title: 'Personalized Learning',
+    body: 'Every plan adapts to your goals, pace and learning style — never a one-size-fits-all curriculum.',
+  },
+  {
+    icon: 'trending-up',
+    title: 'Progress Tracking',
+    body: 'Weekly reports show mastery growing topic by topic, so progress is never left to guesswork.',
+  },
+] as const;
+
+export const STATISTICS = [
+  { icon: 'users', value: '42,000+', label: 'Students taught' },
+  { icon: 'globe', value: '8+', label: 'Countries served' },
+  { icon: 'star', value: '4.9/5', label: 'Average tutor rating' },
+  { icon: 'clock', value: '310,000+', label: 'Hours delivered' },
 ] as const;
 
 export const COUNTRIES = [

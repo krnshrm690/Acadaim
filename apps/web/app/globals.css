@@ -21,3 +21,114 @@
     padding: 0 var(--space-4);
   }
 }
+
+/* Sprint 1.2 — responsive layout primitives for the marketing homepage.
+   Column counts are supplied per-section via the --grid-cols/--grid-cols-tablet
+   custom properties so one utility covers subjects/tutors/features/stats. */
+
+/* DsNavbar (vendored) has no built-in responsive/collapse behavior — it
+   always renders every `links` entry inline, which overflows on narrow
+   viewports. Rendered twice (full vs. compact) and toggled purely by CSS,
+   rather than patching the vendored component. */
+.nav-mobile-only {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nav-desktop-only {
+    display: none;
+  }
+  .nav-mobile-only {
+    display: block;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.hero-heading {
+  font: var(--text-display-1);
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-heading {
+    font: var(--text-display-3);
+  }
+}
+
+.grid-auto {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(var(--grid-cols, 3), 1fr);
+}
+
+@media (max-width: 900px) {
+  .grid-auto {
+    grid-template-columns: repeat(var(--grid-cols-tablet, 2), 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-auto {
+    grid-template-columns: repeat(var(--grid-cols-mobile, 1), 1fr);
+  }
+}
+
+.hero-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  background: var(--bg-page);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-search-field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.hero-search-submit {
+  flex: 0 0 auto;
+}
+
+.hero-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-4);
+  font: var(--text-body-md);
+  color: var(--text-primary);
+  background: var(--bg-page);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-input);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: var(--space-8);
+}
+
+@media (max-width: 700px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

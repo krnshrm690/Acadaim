@@ -28,8 +28,11 @@ test.describe('accessibility @a11y', () => {
   // DsSelect, a vendored bundle component whose trigger is a plain <button>
   // with no aria-expanded/aria-haspopup and whose options are unlabelled
   // <div>s (packages/design-system/vendor/ds-bundle.js, Select.jsx) — a real,
-  // pre-existing defect this Sprint (1.1) doesn't touch the vendor bundle to
-  // fix. DsInput, used everywhere below, forwards an explicit aria-label.
+  // pre-existing defect that touching the vendor bundle would be required to
+  // fix, which is out of scope both for Sprint 1.1 (where this was found)
+  // and Sprint 1.2. It's exactly why the new homepage hero's subject/country
+  // selectors (Hero.tsx) use plain native <select> instead of DsSelect.
+  // DsInput, used everywhere below, forwards an explicit aria-label.
   test('login page has no automatically-detectable WCAG 2.1 A/AA violations', async ({ page }) => {
     await page.goto('/login', { waitUntil: 'networkidle' });
 

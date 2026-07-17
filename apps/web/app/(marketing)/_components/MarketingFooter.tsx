@@ -9,63 +9,116 @@ const COLUMNS = [
     title: 'Product',
     links: [
       ['Subjects', MARKETING_PATHS.subjects],
-      ['Tutors', MARKETING_PATHS.tutors],
-      ['Pricing', MARKETING_PATHS.pricing],
-    ],
-  },
-  {
-    title: 'Learn',
-    links: [
-      ['Resources', MARKETING_PATHS.resources],
-      ['Book a trial', MARKETING_PATHS.trial],
+      ['Become a Tutor', MARKETING_PATHS.becomeTutor],
     ],
   },
   {
     title: 'Company',
     links: [
-      ['About', MARKETING_PATHS.about],
+      ['About', MARKETING_PATHS.home],
       ['Contact', MARKETING_PATHS.contact],
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      ['Privacy', MARKETING_PATHS.home],
+      ['Terms', MARKETING_PATHS.home],
     ],
   },
 ] as const;
 
+const SOCIAL_LINKS = [
+  { icon: 'twitter', label: 'Acadaim on Twitter', href: 'https://twitter.com' },
+  { icon: 'linkedin', label: 'Acadaim on LinkedIn', href: 'https://linkedin.com' },
+  { icon: 'instagram', label: 'Acadaim on Instagram', href: 'https://instagram.com' },
+  { icon: 'youtube', label: 'Acadaim on YouTube', href: 'https://youtube.com' },
+] as const;
+
 export function MarketingFooter() {
   return (
-    <footer style={{ background: 'var(--primary-900)', color: 'var(--text-inverse-secondary)', padding: '80px 40px 40px' }}>
-      <div style={{ maxWidth: 'var(--grid-max-width)', margin: '0 auto', display: 'grid', gridTemplateColumns: '1.5fr repeat(3, 1fr)', gap: 32 }}>
+    <footer
+      style={{
+        background: 'var(--primary-900)',
+        color: 'var(--text-inverse-secondary)',
+        padding: '80px 0 40px',
+      }}
+    >
+      <div className="wrap footer-grid">
         <div>
-          <div style={{ font: 'var(--text-h3)', color: 'white', marginBottom: 12, fontFamily: 'var(--font-display)', fontWeight: 700 }}>
+          <div
+            style={{
+              font: 'var(--text-h3)',
+              color: 'white',
+              marginBottom: 12,
+              fontFamily: 'var(--font-display)',
+              fontWeight: 700,
+            }}
+          >
             Acadaim
           </div>
-          <div style={{ font: 'var(--text-body-sm)', maxWidth: 240 }}>Aim Higher. Learn Smarter.</div>
-          <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
-            {['send', 'rss', 'mail', 'link'].map((iconName) => (
-              <span
-                key={iconName}
-                style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(255,255,255,0.06)', display: 'grid', placeItems: 'center' }}
-              >
-                <DsIcon name={iconName} size={18} color="var(--neutral-300)" />
-              </span>
-            ))}
+          <div style={{ font: 'var(--text-body-sm)', maxWidth: 240 }}>
+            Aim Higher. Learn Smarter.
           </div>
+          <ul style={{ display: 'flex', gap: 12, marginTop: 20, padding: 0, listStyle: 'none' }}>
+            {SOCIAL_LINKS.map((social) => (
+              <li key={social.icon}>
+                <a
+                  href={social.href}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 10,
+                    background: 'rgba(255,255,255,0.06)',
+                    display: 'grid',
+                    placeItems: 'center',
+                  }}
+                >
+                  <DsIcon name={social.icon} size={18} color="var(--neutral-300)" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         {COLUMNS.map((column) => (
-          <div key={column.title}>
-            <div style={{ font: 'var(--text-body-sm-medium)', color: 'white', marginBottom: 16 }}>{column.title}</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {column.links.map(([label, href]) => (
-                <Link key={label} href={href} style={{ font: 'var(--text-body-sm)', color: 'var(--text-inverse-secondary)', textDecoration: 'none' }}>
-                  {label}
-                </Link>
-              ))}
+          <nav key={column.title} aria-label={column.title}>
+            <div style={{ font: 'var(--text-body-sm-medium)', color: 'white', marginBottom: 16 }}>
+              {column.title}
             </div>
-          </div>
+            <ul
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 12,
+                padding: 0,
+                listStyle: 'none',
+              }}
+            >
+              {column.links.map(([label, href]) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    style={{
+                      font: 'var(--text-body-sm)',
+                      color: 'var(--text-inverse-secondary)',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         ))}
       </div>
       <div
+        className="wrap"
         style={{
-          maxWidth: 'var(--grid-max-width)',
-          margin: '64px auto 0',
+          marginTop: 64,
           paddingTop: 24,
           borderTop: '1px solid rgba(255,255,255,0.1)',
           font: 'var(--text-caption)',

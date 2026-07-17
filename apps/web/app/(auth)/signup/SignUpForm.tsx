@@ -1,11 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { useState, type FormEvent } from 'react';
 import { DsButton, DsCard, DsInput, DsSelect } from '@acadaim/design-system';
-import { SignUpInputSchema, type SignUpRole } from '@acadaim/types';
+import { SignUpInputSchema, SignUpRoleSchema, type SignUpRole } from '@acadaim/types';
 import { signUp } from '../actions';
 import { AuthAlert } from '../AuthAlert';
 
@@ -21,12 +21,16 @@ const ROLE_OPTIONS = [
 
 export function SignUpForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const roleFromQuery = SignUpRoleSchema.safeParse(searchParams.get('role'));
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [role, setRole] = useState<SignUpRole | ''>('');
+  const [role, setRole] = useState<SignUpRole | ''>(
+    roleFromQuery.success ? roleFromQuery.data : '',
+  );
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);

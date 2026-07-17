@@ -31,21 +31,48 @@ export function FinalCta() {
           }}
         />
         <div style={{ position: 'relative' }}>
-          <h2 style={{ font: 'var(--text-display-3)', color: 'white', letterSpacing: 'var(--letter-spacing-tight)', margin: '0 0 16px' }}>
+          <h2
+            style={{
+              font: 'var(--text-display-3)',
+              color: 'white',
+              letterSpacing: 'var(--letter-spacing-tight)',
+              margin: '0 0 16px',
+            }}
+          >
             Aim higher. Learn smarter.
           </h2>
-          <p style={{ font: 'var(--text-body-lg)', color: 'var(--text-inverse-secondary)', maxWidth: 520, margin: '0 auto 32px' }}>
-            Book a free trial lesson today. No card required — meet a verified tutor and see the difference.
+          <p
+            style={{
+              font: 'var(--text-body-lg)',
+              color: 'var(--text-inverse-secondary)',
+              maxWidth: 520,
+              margin: '0 auto 32px',
+            }}
+          >
+            Create your free account today. No card required — meet a verified tutor and see the
+            difference.
           </p>
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href={MARKETING_PATHS.trial} style={{ textDecoration: 'none' }}>
-              <DsButton variant="accent" size="lg" icon={<DsIcon name="arrow-right" size={18} />} iconPosition="right">
-                Book Free Trial
+            <Link href={MARKETING_PATHS.signup} style={{ textDecoration: 'none' }}>
+              <DsButton
+                variant="accent"
+                size="lg"
+                icon={<DsIcon name="arrow-right" size={18} />}
+                iconPosition="right"
+              >
+                Create Free Account
               </DsButton>
             </Link>
-            <Link href={MARKETING_PATHS.contact} style={{ textDecoration: 'none' }}>
-              <DsButton variant="outline" size="lg" style={{ color: 'var(--text-inverse)', borderColor: 'var(--border-inverse-subtle)' }}>
-                Talk to our team
+            <Link href={MARKETING_PATHS.trial} style={{ textDecoration: 'none' }}>
+              <DsButton
+                variant="outline"
+                size="lg"
+                style={{
+                  color: 'var(--text-inverse)',
+                  borderColor: 'var(--border-inverse-subtle)',
+                }}
+              >
+                Book a Free Trial
               </DsButton>
             </Link>
           </div>
