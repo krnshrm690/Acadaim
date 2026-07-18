@@ -2,25 +2,24 @@
 
 import Link from 'next/link';
 import { memo } from 'react';
-import { DsAvatar, DsButton, DsCard, DsEmptyState, DsIcon } from '@acadaim/design-system';
+import { DsAvatar, DsButton, DsCard, DsIcon } from '@acadaim/design-system';
+import { EmptyCard } from '@/components/dashboard/EmptyCard';
 import { formatSlotDate, formatSlotTime } from '../(booking)/book/_lib/format';
 import type { DashboardBooking } from './_lib/bookingsData';
 
 function UpcomingLessonCardImpl({ booking }: { booking: DashboardBooking | null }) {
   if (!booking) {
     return (
-      <DsCard>
-        <DsEmptyState
-          icon={<DsIcon name="calendar" size={24} />}
-          title="No upcoming lessons"
-          description="Book a trial lesson with a tutor to see it here."
-          action={
-            <Link href="/tutors" style={{ textDecoration: 'none' }}>
-              <DsButton variant="accent">Browse tutors</DsButton>
-            </Link>
-          }
-        />
-      </DsCard>
+      <EmptyCard
+        icon="calendar"
+        title="No upcoming lessons"
+        description="Book a trial lesson with a tutor to see it here."
+        action={
+          <Link href="/tutors" style={{ textDecoration: 'none' }}>
+            <DsButton variant="accent">Browse tutors</DsButton>
+          </Link>
+        }
+      />
     );
   }
 

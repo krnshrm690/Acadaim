@@ -1,7 +1,7 @@
 'use client';
 
 import { memo, type CSSProperties } from 'react';
-import { DsCard, DsEmptyState, DsIcon } from '@acadaim/design-system';
+import { EmptyCard } from '@/components/dashboard/EmptyCard';
 import { TutorCard } from '../tutors/TutorCard';
 import type { Tutor } from '../tutors/data';
 
@@ -16,13 +16,11 @@ function RecommendedTutorsSectionImpl({ tutors }: { tutors: Tutor[] }) {
       </h2>
 
       {tutors.length === 0 ? (
-        <DsCard>
-          <DsEmptyState
-            icon={<DsIcon name="sparkles" size={24} />}
-            title="No recommendations yet"
-            description="Check back soon for tutors picked for you."
-          />
-        </DsCard>
+        <EmptyCard
+          icon="sparkles"
+          title="No recommendations yet"
+          description="Check back soon for tutors picked for you."
+        />
       ) : (
         <div
           className="grid-auto"

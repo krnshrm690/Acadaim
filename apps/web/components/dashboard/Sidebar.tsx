@@ -4,10 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { DsIcon, DsIconButton } from '@acadaim/design-system';
 import { SignOutButton } from '@/components/SignOutButton';
-import { DASHBOARD_NAV_ITEMS, isNavItemActive } from './navItems';
+import { isNavItemActive, type DashboardNavItem } from './navItems';
 import { useSidebarCollapsed } from './useSidebarCollapsed';
 
-export function Sidebar() {
+export function Sidebar({
+  navItems,
+  homeHref,
+}: {
+  navItems: DashboardNavItem[];
+  homeHref: string;
+}) {
   const pathname = usePathname();
   const { collapsed, toggleCollapsed } = useSidebarCollapsed();
 
@@ -27,7 +33,7 @@ export function Sidebar() {
       >
         {!collapsed && (
           <Link
-            href="/dashboard"
+            href={homeHref}
             style={{ font: 'var(--text-h3)', color: 'var(--text-primary)', textDecoration: 'none' }}
           >
             Acadaim
@@ -52,8 +58,8 @@ export function Sidebar() {
           flex: 1,
         }}
       >
-        {DASHBOARD_NAV_ITEMS.map((item) => {
-          const active = isNavItemActive(pathname, item.href);
+        {navItems.map((item) => {
+          const active = isNavItemActive(pathname, item.href, homeHref);
           return (
             <li key={item.href}>
               <Link

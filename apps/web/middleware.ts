@@ -9,7 +9,7 @@ import { getToken } from 'next-auth/jwt';
  * on the Edge runtime. `(booking)/*` keeps the pre-account trial-lead
  * exception from Engineering Architecture §5 and is never gated here.
  */
-const PROTECTED_PATHS = ['/student', '/dashboard'];
+const PROTECTED_PATHS = ['/student', '/dashboard', '/tutor'];
 const AUTH_ONLY_PATHS = ['/login', '/signup'];
 
 function isUnderPath(pathname: string, path: string): boolean {

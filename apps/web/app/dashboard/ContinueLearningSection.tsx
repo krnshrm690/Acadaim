@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { memo, useMemo, type CSSProperties } from 'react';
-import { DsAvatar, DsButton, DsCard, DsEmptyState, DsIcon } from '@acadaim/design-system';
+import { DsAvatar, DsButton, DsCard } from '@acadaim/design-system';
+import { EmptyCard } from '@/components/dashboard/EmptyCard';
 import type { DashboardBooking } from './_lib/bookingsData';
 
 interface ContinueItem {
@@ -47,13 +48,11 @@ function ContinueLearningSectionImpl({ bookings }: { bookings: DashboardBooking[
       </h2>
 
       {items.length === 0 ? (
-        <DsCard>
-          <DsEmptyState
-            icon={<DsIcon name="book-open" size={24} />}
-            title="Nothing to continue yet"
-            description="Once you've booked a lesson, you'll see your tutors here."
-          />
-        </DsCard>
+        <EmptyCard
+          icon="book-open"
+          title="Nothing to continue yet"
+          description="Once you've booked a lesson, you'll see your tutors here."
+        />
       ) : (
         <div
           className="grid-auto"

@@ -1,7 +1,7 @@
 'use client';
 
 import { memo, type CSSProperties } from 'react';
-import { DsCard, DsEmptyState, DsIcon } from '@acadaim/design-system';
+import { EmptyCard } from '@/components/dashboard/EmptyCard';
 import { TutorCard } from '../tutors/TutorCard';
 import type { Tutor } from '../tutors/data';
 
@@ -16,13 +16,11 @@ function RecentlyViewedTutorsImpl({ tutors }: { tutors: Tutor[] }) {
       </h2>
 
       {tutors.length === 0 ? (
-        <DsCard>
-          <DsEmptyState
-            icon={<DsIcon name="eye" size={24} />}
-            title="No tutors viewed yet"
-            description="Tutors you look at will show up here so you can find them again quickly."
-          />
-        </DsCard>
+        <EmptyCard
+          icon="eye"
+          title="No tutors viewed yet"
+          description="Tutors you look at will show up here so you can find them again quickly."
+        />
       ) : (
         <div
           className="grid-auto"

@@ -1,15 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DsIcon, DsIconButton } from '@acadaim/design-system';
-import { getNotifications, type NotificationType } from './_lib/notifications';
-
-const ICONS: Record<NotificationType, string> = {
-  lesson_reminder: 'clock',
-  booking_confirmed: 'calendar-check',
-  tutor_reply: 'message-circle',
-  system: 'megaphone',
-};
+import type { DashboardNotification } from './notifications';
 
 function formatRelativeTime(iso: string): string {
   const hours = Math.round((Date.now() - new Date(iso).getTime()) / (60 * 60 * 1000));
@@ -19,9 +12,8 @@ function formatRelativeTime(iso: string): string {
   return `${days}d ago`;
 }
 
-export function NotificationsPanel() {
+export function NotificationsPanel({ notifications }: { notifications: DashboardNotification[] }) {
   const [open, setOpen] = useState(false);
-  const notifications = useMemo(() => getNotifications(), []);
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   useEffect(() => {
@@ -123,11 +115,7 @@ export function NotificationsPanel() {
                       flexShrink: 0,
                     }}
                   >
-                    <DsIcon
-                      name={ICONS[notification.type]}
-                      size={16}
-                      color="var(--brand-secondary)"
-                    />
+                    <DsIcon name={notification.icon} size={16} color="var(--brand-secondary)" />
                   </span>
                   <div style={{ minWidth: 0 }}>
                     <div

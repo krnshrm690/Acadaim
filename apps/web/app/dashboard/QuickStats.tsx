@@ -1,7 +1,7 @@
 'use client';
 
-import { memo, type CSSProperties } from 'react';
-import { DsIcon, DsStatCard } from '@acadaim/design-system';
+import { memo } from 'react';
+import { StatCardGrid } from '@/components/dashboard/StatCardGrid';
 
 export interface QuickStatsProps {
   upcomingCount: number;
@@ -17,33 +17,14 @@ function QuickStatsImpl({
   learningHours,
 }: QuickStatsProps) {
   return (
-    <div
-      className="grid-auto"
-      style={
-        { '--grid-cols': 4, '--grid-cols-tablet': 2, '--grid-cols-mobile': 2 } as CSSProperties
-      }
-    >
-      <DsStatCard
-        value={upcomingCount}
-        label="Upcoming lessons"
-        icon={<DsIcon name="calendar-check" size={20} />}
-      />
-      <DsStatCard
-        value={completedCount}
-        label="Completed lessons"
-        icon={<DsIcon name="circle-check" size={20} />}
-      />
-      <DsStatCard
-        value={favouritesCount}
-        label="Favourite tutors"
-        icon={<DsIcon name="heart" size={20} />}
-      />
-      <DsStatCard
-        value={`${learningHours}h`}
-        label="Learning hours"
-        icon={<DsIcon name="clock" size={20} />}
-      />
-    </div>
+    <StatCardGrid
+      stats={[
+        { value: upcomingCount, label: 'Upcoming lessons', icon: 'calendar-check' },
+        { value: completedCount, label: 'Completed lessons', icon: 'circle-check' },
+        { value: favouritesCount, label: 'Favourite tutors', icon: 'heart' },
+        { value: `${learningHours}h`, label: 'Learning hours', icon: 'clock' },
+      ]}
+    />
   );
 }
 

@@ -7,9 +7,20 @@ export type ActivityType = 'booking' | 'lesson_completed' | 'favourite' | 'profi
 export interface ActivityEntry {
   id: string;
   type: ActivityType;
+  icon: string;
   title: string;
   timestamp: string;
 }
+
+/** Sprint 1.7 — icon is carried on the data (like notifications) so the
+ * shared ActivityTimeline component doesn't need a role-specific type→icon map. */
+const ICONS: Record<ActivityType, string> = {
+  booking: 'calendar-check',
+  lesson_completed: 'circle-check',
+  favourite: 'heart',
+  profile: 'user',
+  review: 'star',
+};
 
 const SEED = 55_101_917;
 
@@ -50,6 +61,7 @@ export function getActivityTimeline(): ActivityEntry[] {
     return {
       id: `activity-${index + 1}`,
       type,
+      icon: ICONS[type],
       title,
       timestamp: timestampHoursAgo(hoursAgo),
     };

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { DsCard, DsEmptyState, DsIcon } from '@acadaim/design-system';
+import { EmptyCard } from '@/components/dashboard/EmptyCard';
 import {
   getDashboardBookings,
   type BookingStatus,
@@ -88,13 +88,7 @@ export function BookingsPageClient() {
             </h2>
 
             {bookingsInGroup.length === 0 ? (
-              <DsCard>
-                <DsEmptyState
-                  icon={<DsIcon name="calendar" size={24} />}
-                  title={group.emptyTitle}
-                  description={group.emptyDescription}
-                />
-              </DsCard>
+              <EmptyCard icon="calendar" title={group.emptyTitle} description={group.emptyDescription} />
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {bookingsInGroup.map((booking) => (

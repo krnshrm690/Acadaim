@@ -15,6 +15,20 @@ async function signUp(page: Page): Promise<void> {
   await page.waitForURL('**/student', { timeout: 15_000 });
 }
 
+async function signUpAndGoToTutor(page: Page): Promise<void> {
+  const email = `e2e-a11y-tutor-${randomUUID()}@acadaim.dev`;
+  await page.goto('/signup');
+  await page.getByLabel('Full name').fill('A11y Tutor');
+  await page.getByLabel('Email').fill(email);
+  await page.getByText('Choose an account type').click();
+  await page.getByText('Teacher / Tutor', { exact: true }).click();
+  await page.getByLabel('Password', { exact: true }).fill('correct horse battery staple');
+  await page.getByLabel('Confirm password').fill('correct horse battery staple');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForURL('**/student', { timeout: 15_000 });
+  await page.goto('/tutor', { waitUntil: 'networkidle' });
+}
+
 /**
  * Accessibility smoke tests — Engineering Standards §9 (axe + Playwright,
  * WCAG 2.1 AA gates). Tagged @a11y so CI can run this subset on its own.
@@ -194,6 +208,71 @@ test.describe('accessibility @a11y', () => {
     test.setTimeout(60_000);
     await signUp(page);
     await page.goto('/dashboard/profile', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  // Sprint 1.7 — the Tutor dashboard reuses the same shared shell as
+  // /dashboard above. Its own additions (status filter, weekly availability
+  // grid, subjects/languages pickers) are native <select>/<input
+  // type="checkbox"> for the same reason documented above: DsSelect and
+  // DsCheckbox (packages/design-system/vendor/ds-bundle.js) have no
+  // keyboard/ARIA semantics of their own.
+  test('tutor dashboard home has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUpAndGoToTutor(page);
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('tutor schedule page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUpAndGoToTutor(page);
+    await page.goto('/tutor/schedule', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('tutor students page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUpAndGoToTutor(page);
+    await page.goto('/tutor/students', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('tutor earnings page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUpAndGoToTutor(page);
+    await page.goto('/tutor/earnings', { waitUntil: 'networkidle' });
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  });
+
+  test('tutor dashboard profile page has no automatically-detectable WCAG 2.1 A/AA violations', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signUpAndGoToTutor(page);
+    await page.goto('/tutor/profile', { waitUntil: 'networkidle' });
 
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
 

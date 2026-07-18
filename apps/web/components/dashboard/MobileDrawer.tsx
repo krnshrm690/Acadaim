@@ -5,9 +5,19 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { DsBottomSheet, DsIcon } from '@acadaim/design-system';
 import { SignOutButton } from '@/components/SignOutButton';
-import { DASHBOARD_NAV_ITEMS, isNavItemActive } from './navItems';
+import { isNavItemActive, type DashboardNavItem } from './navItems';
 
-export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function MobileDrawer({
+  open,
+  onClose,
+  navItems,
+  homeHref,
+}: {
+  open: boolean;
+  onClose: () => void;
+  navItems: DashboardNavItem[];
+  homeHref: string;
+}) {
   const pathname = usePathname();
 
   // DsBottomSheet has no built-in Escape handling (see FiltersBottomSheet.tsx,
@@ -37,8 +47,8 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
               gap: 4,
             }}
           >
-            {DASHBOARD_NAV_ITEMS.map((item) => {
-              const active = isNavItemActive(pathname, item.href);
+            {navItems.map((item) => {
+              const active = isNavItemActive(pathname, item.href, homeHref);
               return (
                 <li key={item.href}>
                   <Link

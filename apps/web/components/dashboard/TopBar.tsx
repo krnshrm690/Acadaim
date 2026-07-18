@@ -1,10 +1,21 @@
 'use client';
 
-import { DsIcon, DsIconButton } from '@acadaim/design-system';
+import { DsIcon, DsIconButton, type CommandPaletteGroup } from '@acadaim/design-system';
 import { GlobalSearch } from './GlobalSearch';
 import { NotificationsPanel } from './NotificationsPanel';
+import type { DashboardNotification } from './notifications';
 
-export function TopBar({ onOpenMobileDrawer }: { onOpenMobileDrawer: () => void }) {
+export function TopBar({
+  onOpenMobileDrawer,
+  searchGroups,
+  searchPlaceholder,
+  notifications,
+}: {
+  onOpenMobileDrawer: () => void;
+  searchGroups: CommandPaletteGroup[];
+  searchPlaceholder: string;
+  notifications: DashboardNotification[];
+}) {
   return (
     <header className="dashboard-topbar">
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -16,9 +27,9 @@ export function TopBar({ onOpenMobileDrawer }: { onOpenMobileDrawer: () => void 
             onClick={onOpenMobileDrawer}
           />
         </div>
-        <GlobalSearch />
+        <GlobalSearch groups={searchGroups} placeholder={searchPlaceholder} />
       </div>
-      <NotificationsPanel />
+      <NotificationsPanel notifications={notifications} />
     </header>
   );
 }

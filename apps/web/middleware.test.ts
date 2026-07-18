@@ -67,6 +67,23 @@ describe('middleware', () => {
     expect(response.headers.get('x-middleware-next')).toBe('1');
   });
 
+  it('redirects an unauthenticated request for /tutor to /login with a callbackUrl', async () => {
+    const request = new NextRequest(new URL('/tutor/students', 'http://localhost:3000'));
+    const response = await middleware(request);
+
+    expect(response.status).toBe(307);
+    const location = new URL(response.headers.get('location') ?? '');
+    expect(location.pathname).toBe('/login');
+    expect(location.searchParams.get('callbackUrl')).toBe('/tutor/students');
+  });
+
+  it('lets an authenticated request through to /tutor', async () => {
+    const request = await authedRequest('/tutor');
+    const response = await middleware(request);
+
+    expect(response.headers.get('x-middleware-next')).toBe('1');
+  });
+
   it('lets an unauthenticated request reach /login', async () => {
     const request = new NextRequest(new URL('/login', 'http://localhost:3000'));
     const response = await middleware(request);
@@ -97,6 +114,8 @@ describe('middleware route matcher', () => {
       '/student',
       '/dashboard',
       '/dashboard/bookings',
+      '/tutor',
+      '/tutor/students',
       '/ds-check',
     ]) {
       expect(matcher.test(path), path).toBe(true);

@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useMemo, type CSSProperties } from 'react';
-import { DsButton, DsCard, DsEmptyState, DsIcon } from '@acadaim/design-system';
+import { DsButton } from '@acadaim/design-system';
+import { EmptyCard } from '@/components/dashboard/EmptyCard';
 import { useSavedTutors } from '../../tutors/[id]/useSavedTutors';
 import { getFavouriteTutors } from '../_lib/favouriteTutors';
 import { FavouriteTutorCard } from './FavouriteTutorCard';
@@ -25,18 +26,16 @@ export function FavouritesPageClient() {
       </div>
 
       {favourites.length === 0 ? (
-        <DsCard>
-          <DsEmptyState
-            icon={<DsIcon name="heart" size={24} />}
-            title="No favourite tutors yet"
-            description="Save tutors you like from their profile page to find them here."
-            action={
-              <Link href="/tutors" style={{ textDecoration: 'none' }}>
-                <DsButton variant="accent">Browse tutors</DsButton>
-              </Link>
-            }
-          />
-        </DsCard>
+        <EmptyCard
+          icon="heart"
+          title="No favourite tutors yet"
+          description="Save tutors you like from their profile page to find them here."
+          action={
+            <Link href="/tutors" style={{ textDecoration: 'none' }}>
+              <DsButton variant="accent">Browse tutors</DsButton>
+            </Link>
+          }
+        />
       ) : (
         <div
           className="grid-auto"

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { readJSON, writeJSON } from '@/lib/localStorageJSON';
 
 /**
  * Sprint 1.6 — editable mock student profile. No backend: persisted entirely
@@ -30,25 +31,12 @@ export const EDUCATION_LEVELS = [
 const STORAGE_KEY = 'acadaim:student-profile';
 
 export function readStudentProfile(): Partial<StudentProfile> | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? (parsed as Partial<StudentProfile>) : null;
-  } catch {
-    return null;
-  }
+  const parsed = readJSON<unknown>(STORAGE_KEY);
+  return parsed && typeof parsed === 'object' ? (parsed as Partial<StudentProfile>) : null;
 }
 
 export function writeStudentProfile(profile: StudentProfile): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-  } catch {
-    // Storage can be unavailable (private browsing, quota) — the edit still
-    // applies in-session even if it can't persist across a refresh.
-  }
+  writeJSON(STORAGE_KEY, profile);
 }
 
 export function buildDefaultProfile(

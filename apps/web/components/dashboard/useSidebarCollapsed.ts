@@ -4,7 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'acadaim:dashboard-sidebar-collapsed';
 
-/** Desktop sidebar collapse state — mock UI preference, persisted in localStorage. */
+/**
+ * Desktop sidebar collapse state — mock UI preference, persisted in
+ * localStorage. Sprint 1.7 — shared between the Student and Tutor
+ * dashboards (one visual preference, not per-role).
+ */
 export function useSidebarCollapsed() {
   const [collapsed, setCollapsed] = useState(false);
 

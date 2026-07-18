@@ -1,3 +1,4 @@
+import { readJSON, removeJSON, writeJSON } from '@/lib/localStorageJSON';
 import { BookingFormSchema, type BookingFormValues, type ConfirmedBooking } from './bookingSchema';
 
 const DRAFT_KEY = 'acadaim:booking-draft';
@@ -9,34 +10,16 @@ const CONFIRMED_KEY = 'acadaim:booking-confirmed';
  * draft can move on to the review step.
  */
 export function readDraft(): Partial<BookingFormValues> | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(DRAFT_KEY);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? (parsed as Partial<BookingFormValues>) : null;
-  } catch {
-    return null;
-  }
+  const parsed = readJSON<unknown>(DRAFT_KEY);
+  return parsed && typeof parsed === 'object' ? (parsed as Partial<BookingFormValues>) : null;
 }
 
 export function writeDraft(draft: Partial<BookingFormValues>): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-  } catch {
-    // Storage can be unavailable (private browsing, quota) — the form still
-    // works in-session even if it can't persist across a refresh.
-  }
+  writeJSON(DRAFT_KEY, draft);
 }
 
 export function clearDraft(): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(DRAFT_KEY);
-  } catch {
-    // No-op — nothing to clean up if storage isn't available.
-  }
+  removeJSON(DRAFT_KEY);
 }
 
 export function readValidDraft(): BookingFormValues | null {
@@ -47,24 +30,12 @@ export function readValidDraft(): BookingFormValues | null {
 }
 
 export function readConfirmedBooking(): ConfirmedBooking | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(CONFIRMED_KEY);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? (parsed as ConfirmedBooking) : null;
-  } catch {
-    return null;
-  }
+  const parsed = readJSON<unknown>(CONFIRMED_KEY);
+  return parsed && typeof parsed === 'object' ? (parsed as ConfirmedBooking) : null;
 }
 
 export function writeConfirmedBooking(booking: ConfirmedBooking): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(CONFIRMED_KEY, JSON.stringify(booking));
-  } catch {
-    // Confirmation still renders in-session even if it can't persist.
-  }
+  writeJSON(CONFIRMED_KEY, booking);
 }
 
 function randomId(length: number): string {
